@@ -39,7 +39,25 @@ public final class StaffChatDetector {
             }
         }
 
-        return hasSignatureColor(message, cfg);
+        return hasSignatureColor(message, cfg) || matchesExtraFilter(message.getString(), cfg);
+    }
+
+    /** True if the plain text contains any user-configured extra filter substring. */
+    private static boolean matchesExtraFilter(String plain, StaffChatConfig cfg) {
+        if (cfg.extraFilters.isEmpty()) {
+            return false;
+        }
+        String haystack = cfg.filtersCaseSensitive ? plain : plain.toLowerCase(Locale.ROOT);
+        for (String filter : cfg.extraFilters) {
+            if (filter == null || filter.isEmpty()) {
+                continue;
+            }
+            String needle = cfg.filtersCaseSensitive ? filter : filter.toLowerCase(Locale.ROOT);
+            if (haystack.contains(needle)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private static boolean hasSignatureColor(Component component, StaffChatConfig cfg) {

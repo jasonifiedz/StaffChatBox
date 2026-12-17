@@ -3,6 +3,8 @@ package com.example.staffchat;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -58,6 +60,17 @@ public final class StaffChatConfig {
 
     /** Colour (0xRRGGBB) of the timestamp prefix. */
     public int timestampColor = 0xAAAAAA;
+
+    // ----- extra filters (editable in the GUI) -----
+
+    /**
+     * Extra plain-text substrings: any chat message containing one of these (spaces and symbols
+     * allowed) is also routed into the staff box. Edited via Configure → "Extra filters".
+     */
+    public List<String> extraFilters = new ArrayList<>();
+
+    /** Whether {@link #extraFilters} match case-sensitively. */
+    public boolean filtersCaseSensitive = false;
 
     // ----- detection signatures (editable via JSON; not in the GUI) -----
 
@@ -128,9 +141,14 @@ public final class StaffChatConfig {
         if (colorSignatures == null || colorSignatures.length == 0) {
             colorSignatures = new int[]{0x22C2D8};
         }
+        if (extraFilters == null) {
+            extraFilters = new ArrayList<>();
+        }
+        // Drop empty entries, but keep spaces inside a filter — they are significant.
+        extraFilters.removeIf(f -> f == null || f.isEmpty());
     }
 
-    /** Resets only the GUI-facing fields (keeps detection signatures intact). */
+    /** Resets only the GUI-facing fields (keeps detection signatures and extra filters intact). */
     public void resetToDefaults() {
         StaffChatConfig d = new StaffChatConfig();
         enabled = d.enabled;

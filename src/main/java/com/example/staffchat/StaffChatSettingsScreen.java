@@ -76,6 +76,10 @@ public class StaffChatSettingsScreen extends Screen {
             cfg.mirrorInMainChat = !cfg.mirrorInMainChat;
             b.setMessage(mirrorLabel());
         }).bounds(panelX, y, w, h).build());
+        y += rowH;
+        addRenderableWidget(Button.builder(filtersLabel(),
+                b -> this.minecraft.setScreen(new StaffChatFiltersScreen(this)))
+                .bounds(panelX, y, w, h).build());
         y += rowH + 12; // leave room for the "Time format:" label drawn in render()
 
         this.formatBox = new EditBox(this.font, panelX, y, w, h, Component.literal("Time format"));
@@ -104,6 +108,10 @@ public class StaffChatSettingsScreen extends Screen {
 
     private MutableComponent mirrorLabel() {
         return Component.literal("Keep in chat: " + (cfg.mirrorInMainChat ? "ON" : "OFF"));
+    }
+
+    private MutableComponent filtersLabel() {
+        return Component.literal("Extra filters (" + cfg.extraFilters.size() + ")...");
     }
 
     // ----- preview messages -----

@@ -1,7 +1,7 @@
 # Staff Chat Box
 
 A **client-side** Fabric mod for Minecraft **1.21.8** that pulls
-[StaffChat](../plugins/StaffChat/) messages out of the main chat and shows them in a
+[StaffChat](../../plugins/StaffChat/) messages out of the main chat and shows them in a
 separate chat box in the top-left of the screen, with a quick-reply screen.
 
 ## How it detects staff chat
@@ -54,6 +54,15 @@ Everything is saved to `config/staffchatbox.json` and editable in-game via the C
 screen: enabled, position, width, max lines, scale, background opacity, fade time, keep-in-
 main-chat, timestamps on/off, timestamp format, and timestamp colour. The detection
 signatures also live in that JSON if the server ever changes its staff header.
+
+### Extra filters
+
+Besides real staff messages, you can route **any** chat message into the staff box by
+substring. Configure → **Extra filters…** opens a list editor: add one entry per substring
+(spaces and symbols are matched literally, e.g. `[Report] ` or `-> me`), remove with ✕, and
+toggle **Match case** (off by default). Filters match the message's plain text and are saved as
+`extraFilters` / `filtersCaseSensitive` in `config/staffchatbox.json`. "Reset to defaults" does
+not clear them.
 
 ## Build
 
